@@ -10,9 +10,9 @@ class OrderService {
       timeout: 5000,
       withCredentials: true,
     });
-    // Add Response Interceptor
+  
     this.api.interceptors.response.use(
-    (response) => response, // Pass successful responses
+    (response) => response, 
     (error) => {
       if (error?.response && error.response?.status === 401) {
         console.warn('Unauthorized! Logging out user...');

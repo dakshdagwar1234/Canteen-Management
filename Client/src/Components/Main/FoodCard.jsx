@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaHeart, FaShoppingCart, FaStar, FaInfoCircle } from 'react-icons/fa'; // Import icons from react-icons
+import { FaHeart, FaShoppingCart, FaStar, FaInfoCircle } from 'react-icons/fa';
 import { useSelector, useDispatch } from 'react-redux';
 import userService from '../../ApiService/userApiService';
 import {

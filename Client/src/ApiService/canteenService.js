@@ -13,11 +13,11 @@ class CanteenService {
 
     // Add Response Interceptor
     this.api.interceptors.response.use(
-      (response) => response, // Pass successful responses
+      (response) => response, 
       (error) => {
         if (error?.response && error.response?.status === 401) {
           console.warn('Unauthorized! Logging out user...');
-          Store.dispatch(logout()); // Dispatch logout action
+          Store.dispatch(logout()); 
         }
         return Promise.reject(error); // Reject error for further handling
       }
@@ -140,9 +140,9 @@ class CanteenService {
           },
           orders: {
             totalItemsSold: 425, 
-            totalRevenue: 12500, // Total revenue for the day
-            totalOrders: 50, // Total orders placed today
-            cancelledOrders: 8, // Number of cancelled orders
+            totalRevenue: 12500, 
+            totalOrders: 50, 
+            cancelledOrders: 8, 
             popularItems: [
               { name: "Masala Dosa", count: 156 },
               { name: "Samosa", count: 142 },
@@ -152,7 +152,7 @@ class CanteenService {
             ],
           },
           customers: {
-            newToday: 12, // New customers today
+            newToday: 12, 
           },
           inventory: {
             availableItems: 32,

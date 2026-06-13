@@ -6,7 +6,6 @@ import { useAppContext } from '../../Context/AppContext';
 import { useSearchingItems } from '../../Data/SearchingFood';
 import { v4 as uuidv4 } from 'uuid';
 import { setSearch } from '../../Redux/Slices/SearchSlice';
-import { setOpen } from '../../Redux/Slices/CartSlice';
 
 const Header = () => {
   const { setLoc } = useAppContext();
@@ -44,7 +43,6 @@ const Header = () => {
 
   return (
     <>
-      {/* <Toaster position='top-center' reverseOrder={false} /> */}
       <header
         className={`relative w-full ${
           darkMode ? 'bg-slate-800' : 'bg-white'

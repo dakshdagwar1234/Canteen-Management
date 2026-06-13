@@ -41,7 +41,7 @@ const App = () => {
     (state) => state.user
   );
 
-  /*For All Pop up Box Close */
+  
   const onClose = function () {
     if (location.pathname === '/dashboard') {
       dispatch(setactiveMenu('Dashboard'));
