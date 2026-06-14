@@ -23,11 +23,13 @@ const Profile = () => {
   const [name, setName] = useState(initialState.name);
   const [currImage, setCurrImage] = useState(initialState.image);
   const [edited, setEdited] = useState(false);
+  const [isloading, setIsLoading] = useState(false);
   const profileRef=useRef(null);
 
   const submitData = async (e) => {
     e.preventDefault();
     console.log('Updated Profile:', { name, image });
+    setIsLoading(true);
     try {
       const res = await userService.update({
         name,
@@ -43,6 +45,7 @@ const Profile = () => {
     } catch (error) {
       dispatch(setError(error.response.data.message));
     }
+    setIsLoading(false);
     dispatch(setProfileOpen(false));
   };
 
@@ -222,9 +225,14 @@ const Profile = () => {
         {(edited || name !== initialState.name) && (
           <button
             type='submit'
-            className='w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition-colors'
+            disabled={isloading}
+            className={`w-full text-white py-2 rounded-lg transition-colors ${
+              isloading 
+                ? 'bg-orange-400 cursor-not-allowed opacity-70' 
+                : 'bg-orange-500 hover:bg-orange-600'
+            }`}
           >
-            Save Changes
+            {isloading ? 'Saving Changes...' : 'Save Changes'}
           </button>
         )}
       </form>

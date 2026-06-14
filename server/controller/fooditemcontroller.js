@@ -14,8 +14,6 @@ export const additem = asynchandler(async (req, res, next) => {
 
   const { name, description, price, available, image } = req.body;
 
-  console.log(req);
-
   const uploadedfile = await uploadOnCloudinary(req.file.path);
 
   if (!uploadedfile.url) {
@@ -67,7 +65,6 @@ export const additem = asynchandler(async (req, res, next) => {
 export const getall = asynchandler(async (req, res, next) => {
   let queryobj = req.query;
   let allitems = [];
-  console.log(queryobj);
   let totalPages=0;
   if (req.user.role === 'Canteen') {
     const reqcanteen = await Canteen.findOne({ owner: req.user._id });
@@ -146,7 +143,6 @@ export const deleteitem = asynchandler(async (req, res, next) => {
 
 export const updateitem = asynchandler(async (req, res, next) => {
   const id = req.params.id;
-  console.log(id);
   if (!id) {
     return next(new ApiError('Item Not found ', 403));
   }

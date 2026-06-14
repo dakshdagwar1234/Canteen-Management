@@ -19,8 +19,8 @@ const multerstorage = multer.diskStorage({
   },
   filename: function (req, file, cb) {
     const extension = file.mimetype.split('/')[1];
-    const task_id = req.params.id;
-    cb(null, `user-${req.user._id}-task-${task_id}.${extension}`);
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    cb(null, `user-${req.user._id}-${uniqueSuffix}.${extension}`);
   },
 });
 

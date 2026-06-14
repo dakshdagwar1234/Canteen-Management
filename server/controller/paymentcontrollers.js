@@ -40,7 +40,6 @@ export const processpayment = asynchandler(async (req, res, next) => {
     },
   });
 
-  console.log(resp);
   let orderresp;
   if (resp.success === true) {
     orderresp = await createorder(req, res, next);

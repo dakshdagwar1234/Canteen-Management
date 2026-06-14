@@ -63,8 +63,6 @@ export const editreview = asynchandler(async (req, res, next) => {
     return next(new ApiError('You do not enter all the fields', 400));
   }
 
-  console.log({ rating, review });
-
   if (rating) {
     const reqcanteen = await Canteen.findById(reqreview.canteen);
 
@@ -102,8 +100,6 @@ export const deletereview = asynchandler(async (req, res, next) => {
   }
 
   const reqcanteen = await Canteen.findById(reqreview.canteen);
-  console.log(reqcanteen);
-  console.log(reqreview);
   if (!reqcanteen) {
     return next(new ApiError('Canteen Not found', 400));
   }

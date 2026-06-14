@@ -34,9 +34,14 @@ export const uploadOnCloudinary = async (localFilePath) => {
     return uploadResult;
   } catch (error) {
     console.log(error);
+    if (fs.existsSync(localFilePath)) {
+      try {
+        fs.unlinkSync(localFilePath);
+      } catch (unlinkErr) {
+        console.error('Failed to delete temp file:', unlinkErr);
+      }
+    }
     throw new Error('Error in uploading file');
-    fs.unlinkSync(localFilePath);
-    return null;
   }
 };
 

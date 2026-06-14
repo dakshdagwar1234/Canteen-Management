@@ -20,23 +20,19 @@ const createrefreshandacesstoken = (id) => {
 };
 
 export const signup = asynchandler(async (req, res, next) => {
-  console.log('invoke');
   let { name, email, password, confirmpassword } = req.body;
   email = email.trim().toLowerCase();
   password = password.trim();
-  console.log(confirmpassword);
   confirmpassword = confirmpassword.trim();
   //check email password and confiem password are not missing
   if (!email || !password || !confirmpassword) {
     return next(new ApiError('All field are required', 400));
   }
   const user = await User.findOne({ email });
-  console.log(user);
   if (user) {
     return next(new ApiError('User are already exist', 404));
   }
   const uploadedfile = await uploadOnCloudinary(req.file?.path);
-  console.log(uploadedfile);
   if (uploadedfile && !uploadedfile.url) {
     return next(new ApiError('Error in image uploaing', 444));
   }
@@ -47,8 +43,6 @@ export const signup = asynchandler(async (req, res, next) => {
     password,
     confirmpassword,
   });
-
-  console.log(newuser);
 
   const { acesstoken, refreshtoken } = createrefreshandacesstoken(newuser.id);
 
@@ -221,8 +215,6 @@ export const resetpassword = asynchandler(async (req, res, next) => {
   if (!resetToken || !password || !confirmpassword) {
     return next(new ApiError('Please fill all required field', 400));
   }
-
-  console.log(req);
 
   const hashedToken = crypto
     .createHash('sha256')

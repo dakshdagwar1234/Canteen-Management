@@ -7,7 +7,6 @@ import asynchandler from '../utils/asynchandler.js';
 import { uploadOnCloudinary } from '../utils/cloudinary.js';
 
 export const addcanteen = asynchandler(async (req, res, next) => {
-  console.log(req.user);
   const owner = req.user._id;
   const updateduser = await User.findByIdAndUpdate(
     owner,
@@ -78,7 +77,6 @@ export const updatecanteen = asynchandler(async (req, res, next) => {
   } = req.body;
 
   const id = req.params.id;
-  console.log(id);
   const reqcanteen = await Canteen.findById(id);
 
   if (!reqcanteen) {

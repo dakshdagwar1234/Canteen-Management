@@ -20,11 +20,19 @@ export default function MenuManagement() {
 
   const { canteen } = useSelector((state) => state.user);
 
-  const fetchItems = async () => {
+  const fetchItems = async (reset = false) => {
     try {
       const res = await foodService.getAll({ canteen: canteen?._id ,page: currPage, limit:5});
       if (res) {
-        setMenuItems((prev) => [...prev, ...res?.allitems]);
+        if (reset || currPage === 1) {
+          setMenuItems(res?.allitems || []);
+        } else {
+          setMenuItems((prev) => {
+            const existingIds = new Set(prev.map(item => item._id));
+            const newItems = (res?.allitems || []).filter(item => !existingIds.has(item._id));
+            return [...prev, ...newItems];
+          });
+        }
         setTotalPages(res?.totalPages);
       }
     } catch (error) {
@@ -48,7 +56,7 @@ export default function MenuManagement() {
   };
 
   useEffect(() => {
-    fetchItems();
+    fetchItems(currPage === 1);
   }, [currPage]);
 
   const handleEdit = (item) => {
@@ -60,7 +68,11 @@ export default function MenuManagement() {
     try {
       const res = await foodService.deleteitem({ _id: id });
       if (res) {
-        fetchItems();
+        if (currPage === 1) {
+          fetchItems(true);
+        } else {
+          setCurrPage(1);
+        }
       }
     } catch (error) {
       dispatch(setError(error?.response?.data.message));
@@ -104,7 +116,11 @@ export default function MenuManagement() {
           setSuccess(`${editItem._id ? 'Item updated!' : 'Item Added!'}`)
         );
         setEditItem(null);
-        fetchItems();
+        if (currPage === 1) {
+          fetchItems(true);
+        } else {
+          setCurrPage(1);
+        }
         setIsLoading(false);
       }
     } catch (error) {
@@ -314,13 +330,14 @@ export default function MenuManagement() {
                 >
                   Cancel
                 </button>
-                <button
+                 <button
                   type='submit'
+                  disabled={isloading}
                   className={`px-4 py-2 ${
                     isloading?
                     darkMode
-                      ? 'bg-green-600 hover:bg-green-700'
-                      : 'bg-green-500 hover:bg-green-600'
+                      ? 'bg-green-600 hover:bg-green-700 opacity-70 cursor-not-allowed'
+                      : 'bg-green-500 hover:bg-green-600 opacity-70 cursor-not-allowed'
                     :
                     darkMode
                       ? 'bg-orange-600 hover:bg-orange-700'
@@ -328,9 +345,9 @@ export default function MenuManagement() {
                   } text-white rounded-lg`}
                 >
                   {editItem?._id ? 
-                  isloading? 'Updating'  :'Update' 
+                  isloading? 'Updating...'  :'Update' 
                   :
-                  isloading? 'Saving' : 'Save'}
+                  isloading? 'Saving...' : 'Save'}
                 </button>
               </div>
             </form>

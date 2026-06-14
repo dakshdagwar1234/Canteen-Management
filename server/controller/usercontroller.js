@@ -79,7 +79,6 @@ export const removefavourite = asynchandler(async (req, res, next) => {
 export const getfavourite = asynchandler(async (req, res, next) => {
   const favouriteitem = await User.findById(req.user._id).populate('favourite');
   const allitems = favouriteitem.favourite;
-  console.log(favouriteitem);
 
   res.status(201).json({
     message: 'favourite fetched sucessfully',

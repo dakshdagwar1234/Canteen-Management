@@ -18,7 +18,6 @@ export const addincart = asynchandler(async (req, res, next) => {
   const id = req.user._id;
 
   const f_id = req.params.id;
-  console.log(f_id);
   const reqitem = await Fooditem.findById(f_id);
 
   if (!reqitem) {
