@@ -52,7 +52,7 @@ export const signup = asynchandler(async (req, res, next) => {
 
   const options = {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'Lax',
   };
 
@@ -101,7 +101,7 @@ export const login = asynchandler(async (req, res, next) => {
 
   const options = {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'Lax',
   };
 
@@ -245,7 +245,7 @@ export const resetpassword = asynchandler(async (req, res, next) => {
   //send the cookie
   const options = {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'Lax',
   };
 
@@ -289,7 +289,7 @@ export const updatepassword = asynchandler(async (req, res, next) => {
   //send the cookie
   const options = {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'Lax',
   };
 

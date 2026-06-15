@@ -21,9 +21,19 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+const getCorsOrigin = () => {
+  const url = process.env.FRONTEND_URL;
+  if (!url) return 'http://localhost:5173';
+  try {
+    return new URL(url).origin;
+  } catch (err) {
+    return url;
+  }
+};
+
 app.use(
   cors({
-    origin: 'http://localhost:5173',
+    origin: getCorsOrigin(),
     credentials: true,
     sameSite: 'Lax',
   })

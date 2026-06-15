@@ -2,10 +2,10 @@ import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { persistStore, persistReducer } from 'redux-persist';
 
 import storage from 'redux-persist/lib/storage';
-import CartSlice from './Slices/cartSlice';
+import CartSlice from './Slices/CartSlice';
 import CategorySlice from './Slices/CategorySlice';
 import SearchSlice from './Slices/SearchSlice';
-import themeReducer from './Slices/themeSlice';
+import themeReducer from './Slices/ThemeSlice';
 import PageReducer from './Slices/pageSlice';
 import UserSlice from './Slices/UserSlice';
 

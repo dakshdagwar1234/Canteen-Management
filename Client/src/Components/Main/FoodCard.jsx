@@ -9,7 +9,7 @@ import {
   setSuccess,
 } from '../../Redux/Slices/UserSlice';
 import cartService from '../../ApiService/cartService';
-import { setCart } from '../../Redux/Slices/cartSlice';
+import { setCart } from '../../Redux/Slices/CartSlice';
 import { toast, Toaster } from 'react-hot-toast';
 
 

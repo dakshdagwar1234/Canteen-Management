@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaLock, FaPhoneAlt } from 'react-icons/fa';
-import { toggleTheme } from '../../Redux/Slices/themeSlice';
+import { toggleTheme } from '../../Redux/Slices/ThemeSlice';
 import { useDispatch, useSelector } from 'react-redux';
 
 export default function OrderSummary({

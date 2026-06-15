@@ -9,7 +9,7 @@ import Loading from '../Components/Home/Loading';
 import Hero from '../Components/Home/Hero';
 import { Footer } from '../Components/Home/Footer';
 import { useDispatch, useSelector } from 'react-redux';
-import { toggleTheme } from '../Redux/Slices/themeSlice';
+import { toggleTheme } from '../Redux/Slices/ThemeSlice';
 import { setactiveMenu, setOpen } from '../Redux/Slices/pageSlice';
 
 function Home() {

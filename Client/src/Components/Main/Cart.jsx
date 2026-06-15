@@ -4,7 +4,7 @@ import ItemCard from './ItemCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { FaShoppingCart } from 'react-icons/fa';
 // import toast, { Toaster } from 'react-hot-toast';
-import { setOpen, toggleOpen } from '../../Redux/Slices/cartSlice';
+import { setOpen, toggleOpen } from '../../Redux/Slices/CartSlice';
 import { useNavigate } from 'react-router-dom';
 import { setError } from '../../Redux/Slices/UserSlice';
 import toast from 'react-hot-toast';

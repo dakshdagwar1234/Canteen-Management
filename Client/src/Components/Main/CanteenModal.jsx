@@ -91,6 +91,7 @@ const CanteenModal = ({ onClose, canteen }) => {
   };
 
   const fetchReviewData = async () => {
+    if (!canteen?._id) return;
     try {
       const res = await ratingService.getAll({
         _id: canteen?._id,

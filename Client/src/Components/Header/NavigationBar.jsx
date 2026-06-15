@@ -4,7 +4,7 @@ import { FiSun, FiMoon, FiUser, FiMenu } from 'react-icons/fi';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { useSelector } from 'react-redux';
-import { toggleTheme } from '../../Redux/Slices/themeSlice';
+import { toggleTheme } from '../../Redux/Slices/ThemeSlice';
 import { setMerchantProfileOpen, setOpen } from '../../Redux/Slices/pageSlice';
 import { setProfileOpen } from '../../Redux/Slices/pageSlice';
 import SignoutButton from './SignoutButton';

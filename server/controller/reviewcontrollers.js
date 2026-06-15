@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Canteen from '../models/canteenmodel.js';
 import Fooditem from '../models/fooditemmodel.js';
 import Rating from '../models/ratingmodel.js';
@@ -6,6 +7,9 @@ import asynchandler from '../utils/asynchandler.js';
 
 export const addreview = asynchandler(async (req, res, next) => {
   const c_id = req.params.id;
+  if (!mongoose.Types.ObjectId.isValid(c_id)) {
+    return next(new ApiError('Invalid Canteen ID', 400));
+  }
 
   // const isorder = await Order.find({
   //   user: req.user._id,
@@ -51,7 +55,9 @@ export const addreview = asynchandler(async (req, res, next) => {
 
 export const editreview = asynchandler(async (req, res, next) => {
   const r_id = req.params.id;
-
+  if (!mongoose.Types.ObjectId.isValid(r_id)) {
+    return next(new ApiError('Invalid Review ID', 400));
+  }
   const reqreview = await Rating.findById(r_id);
 
   if (!reqreview) {
@@ -94,6 +100,9 @@ export const editreview = asynchandler(async (req, res, next) => {
 
 export const deletereview = asynchandler(async (req, res, next) => {
   const r_id = req.params.id;
+  if (!mongoose.Types.ObjectId.isValid(r_id)) {
+    return next(new ApiError('Invalid Review ID', 400));
+  }
   const reqreview = await Rating.findById(r_id);
   if (!reqreview) {
     return next(new ApiError('Review not found to delete', 400));
@@ -117,6 +126,9 @@ export const deletereview = asynchandler(async (req, res, next) => {
 
 export const getall = asynchandler(async (req, res, next) => {
   const c_id = req.params.id;
+  if (!mongoose.Types.ObjectId.isValid(c_id)) {
+    return next(new ApiError('Invalid Canteen ID', 400));
+  }
   let { page, limit } = req.query;
   page = parseInt(page) || 1;
   limit = parseInt(limit) || 5;
