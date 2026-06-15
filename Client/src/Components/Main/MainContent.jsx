@@ -4,7 +4,7 @@ import TrendingFood from './Trending';
 import { useDispatch, useSelector } from 'react-redux';
 import { useAppContext } from '../../Context/AppContext';
 import CanteenModal from './CanteenModal';
-import CanteenData from '../../Data/canteenData';
+import CanteenData from '../../Data/CanteenData';
 import FoodData from '../../Data/FoodData.js';
 import foodService from '../../ApiService/foodService';
 import { setSearch } from '../../Redux/Slices/SearchSlice.jsx';
