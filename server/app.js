@@ -40,15 +40,13 @@ app.use(
 
 app.use(morgan('dev'));
 
-app.use('/api/auth', authroute);  
-app.use(protect);
-app.use('/api/user', userroute);
-app.use('/api/item', itemroute);
-app.use('/api/cart', cartrouter);
-app.use('/api/order', orderroute);
-app.use('/api/payment', paymentroute);
-app.use('/api/canteen', canteenroute);
-app.use('/api/rating', ratingroute);
-app.use(globalerrorhandler);
+app.use("/api/auth", authroute);
+app.use("/api/user", protect, userroute);
+app.use("/api/item", protect, itemroute);
+app.use("/api/cart", protect, cartrouter);
+app.use("/api/order", protect, orderroute);
+app.use("/api/payment", protect, paymentroute);
+app.use("/api/canteen", protect, canteenroute);
+app.use("/api/rating", protect, ratingroute);
 
 export default app;
