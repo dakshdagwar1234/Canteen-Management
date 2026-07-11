@@ -5,7 +5,7 @@ import { useAppContext } from '../../Context/AppContext';
 // import toast, { Toaster } from 'react-hot-toast';
 import { useSearchingItems } from '../../Data/SearchingFood';
 import { v4 as uuidv4 } from 'uuid';
-import im from "../../assets/Foodnavbar.jpg";
+import im from "../../assets/FoodNavbar.jpg";
 import { setSearch } from '../../Redux/Slices/SearchSlice';
 
 const Header = () => {
