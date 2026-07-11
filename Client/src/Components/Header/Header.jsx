@@ -5,6 +5,7 @@ import { useAppContext } from '../../Context/AppContext';
 // import toast, { Toaster } from 'react-hot-toast';
 import { useSearchingItems } from '../../Data/SearchingFood';
 import { v4 as uuidv4 } from 'uuid';
+import im from "../../assets/Foodnavbar.jpg";
 import { setSearch } from '../../Redux/Slices/SearchSlice';
 
 const Header = () => {
@@ -50,7 +51,7 @@ const Header = () => {
       >
         <div className='relative h-[600px] w-full overflow-y-visible'>
           <img
-            src='./src/assets/Foodnavbar.jpg'
+            src={im}
             alt='Canteen Banner'
             className='absolute inset-0 w-full h-full object-cover brightness-75'
           />
