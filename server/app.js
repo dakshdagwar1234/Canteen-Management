@@ -35,13 +35,12 @@ app.use(
   cors({
     origin: getCorsOrigin(),
     credentials: true,
-    sameSite: 'Lax',
   })
 );
 
 app.use(morgan('dev'));
 
-app.use('/api/auth', authroute);
+app.use('/api/auth', authroute);  
 app.use(protect);
 app.use('/api/user', userroute);
 app.use('/api/item', itemroute);

@@ -1,33 +1,43 @@
 import User from '../models/usermodel.js';
 import ApiError from '../utils/apierror.js';
 import asynchandler from '../utils/asynchandler.js';
-import { uploadOnCloudinary } from '../utils/cloudinary.js';
+import { deleteOnCloudinary, uploadOnCloudinary } from '../utils/cloudinary.js';
 
 export const update = asynchandler(async (req, res, next) => {
   const { name } = req.body;
   const id = req.user._id;
+
   const finduser = await User.findById(id);
   if (!finduser) {
-    return next(new ApiError('User not found', 403));
+    return next(new ApiError("User not found", 404));
   }
+
   let uploadedfile;
+
   if (req.file) {
     uploadedfile = await uploadOnCloudinary(req.file.path);
 
     if (!uploadedfile.url) {
-      return next(new ApiError('Error in image uploaing', 444));
+      return next(new ApiError("Error in image uploading", 500));
+    }
+
+    if (finduser.image) {
+      await deleteOnCloudinary(finduser.image);
     }
   }
+
   const updateduser = await User.findByIdAndUpdate(
     id,
     {
       name,
       image: uploadedfile?.url || finduser.image,
     },
-    { new: true, runValidators: true }
+    { new: true, runValidators: true },
   );
-  res.status(201).json({
-    message: 'User Updated Sucessfully',
+
+  res.status(200).json({
+    // 200 is standard for a successful update
+    message: "User Updated Successfully",
     data: { updateduser },
   });
 });

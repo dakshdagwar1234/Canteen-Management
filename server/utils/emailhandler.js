@@ -41,7 +41,8 @@ export default class Email {
       await sgMail.send(mailOptions);
       console.log('✅ Email sent successfully');
     } catch (error) {
-      return next(new ApiError('Error in sending mail Try again', 409));
+      console.error(error);
+      throw new ApiError("Error in sending mail. Try again later.", 500);
     }
   }
 

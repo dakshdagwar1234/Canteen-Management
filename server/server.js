@@ -6,7 +6,6 @@ dotenv.config({ path: './.env' });
 
 // const port = 6000;
 const port = process.env.PORT || 8000;
-
 // console.log(process.env.CONN_STR);
 if (mongoose.connection.readyState < 1) {
   mongoose
@@ -15,7 +14,7 @@ if (mongoose.connection.readyState < 1) {
       console.log('Created database succesfully');
     })
     .catch((error) => {
-      console.log(`DB Cconnection failed due to ${error}`);
+      console.log(`DB Connection failed due to ${error}`);
     });
 }
 app.get('/', (req, res) => {

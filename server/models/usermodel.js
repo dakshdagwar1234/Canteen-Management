@@ -77,7 +77,7 @@ userSchema.pre('save', async function (next) {
   this.passwordchangedat = Date.now();
   next();
 });
-
+  
 userSchema.methods.comparepassword = async function (password) {
   return await bcrypt.compare(password, this.password);
 };

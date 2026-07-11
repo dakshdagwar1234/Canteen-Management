@@ -22,7 +22,6 @@ function SignUp() {
     console.log("signup",data);
     setError("");
     setLoading(true);
-    ///
     setLoading(false);
   }
   if(loading){

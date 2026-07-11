@@ -4,7 +4,7 @@ import Order from '../models/ordermodel.js';
 import User from '../models/usermodel.js';
 import ApiError from '../utils/apierror.js';
 import asynchandler from '../utils/asynchandler.js';
-import { uploadOnCloudinary } from '../utils/cloudinary.js';
+import { deleteOnCloudinary, uploadOnCloudinary } from '../utils/cloudinary.js';
 
 export const addcanteen = asynchandler(async (req, res, next) => {
   const owner = req.user._id;
@@ -80,16 +80,23 @@ export const updatecanteen = asynchandler(async (req, res, next) => {
   const reqcanteen = await Canteen.findById(id);
 
   if (!reqcanteen) {
-    return next(new ApiError('Canteen not found', 403));
+    return next(new ApiError("Canteen not found", 404)); // Changed 403 to 404
   }
+
   let uploadedfile;
+
   if (req.file) {
     uploadedfile = await uploadOnCloudinary(req.file.path);
 
-    if (!uploadedfile.url) {
-      return next(new ApiError('Error in image uploaing', 444));
+    if (!uploadedfile.secure_url) {
+     
+      return next(new ApiError("Error in image uploading", 500));
+    }
+    if (reqcanteen.image) {
+      await deleteOnCloudinary(reqcanteen.image);
     }
   }
+
   const updatedcanteen = await Canteen.findByIdAndUpdate(
     id,
     {
@@ -100,15 +107,15 @@ export const updatecanteen = asynchandler(async (req, res, next) => {
       address,
       openTime,
       closeTime,
-      image: uploadedfile?.url || reqcanteen.image,
+      image: uploadedfile?.secure_url || reqcanteen.image, // Used secure_url
       owner: req.user._id,
       daily_target,
     },
-    { new: true, runValidators: true }
+    { new: true, runValidators: true },
   );
 
-  res.status(201).json({
-    message: 'Canteen updated Sucessfully',
+  res.status(200).json({
+    message: "Canteen updated Successfully",
     data: {
       updatedcanteen,
     },

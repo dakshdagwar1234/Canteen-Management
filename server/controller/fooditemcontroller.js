@@ -3,7 +3,7 @@ import Fooditem from '../models/fooditemmodel.js';
 import ApiError from '../utils/apierror.js';
 import Apifeature from '../utils/apifeature.js';
 import asynchandler from '../utils/asynchandler.js';
-import { uploadOnCloudinary } from '../utils/cloudinary.js';
+import { deleteOnCloudinary, uploadOnCloudinary } from '../utils/cloudinary.js';
 
 export const additem = asynchandler(async (req, res, next) => {
   const canteen_id = req.params.c_id;
@@ -143,39 +143,46 @@ export const deleteitem = asynchandler(async (req, res, next) => {
 
 export const updateitem = asynchandler(async (req, res, next) => {
   const id = req.params.id;
+
   if (!id) {
-    return next(new ApiError('Item Not found ', 403));
+    return next(new ApiError("Item ID Not found", 400)); // 400 Bad Request
   }
 
-  const { name, description, price, image, available } = req.body;
+  const { name, description, price, available } = req.body;
 
   const reqitem = await Fooditem.findById(id);
 
   if (!reqitem) {
-    return next(new ApiError('Item Not found ', 403));
+    return next(new ApiError("Item Not found", 404)); // Changed 403 to 404
   }
+
   let uploadedfile;
+
   if (req.file) {
     uploadedfile = await uploadOnCloudinary(req.file.path);
-
-    if (!uploadedfile.url) {
-      return next(new ApiError('Error in image uploaing', 444));
+    if (!uploadedfile.secure_url) {
+      return next(new ApiError("Error in image uploading", 500));
+    }
+    if (reqitem.image) {
+      await deleteOnCloudinary(reqitem.image);
     }
   }
+
   const updateditem = await Fooditem.findByIdAndUpdate(
     id,
     {
       name,
       description,
       price,
-      image: uploadedfile?.url || reqitem.image,
+      image: uploadedfile?.secure_url || reqitem.image, 
       available,
     },
-    { new: true, runValidators: true }
+    { new: true, runValidators: true },
   );
 
-  res.status(201).json({
-    message: 'FoodItem updataed Sucessfully',
+  res.status(200).json({
+    
+    message: "FoodItem updated Successfully",
     data: {
       updateditem,
     },

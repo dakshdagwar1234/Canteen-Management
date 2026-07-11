@@ -28,7 +28,7 @@ export const signup = asynchandler(async (req, res, next) => {
   if (!email || !password || !confirmpassword) {
     return next(new ApiError('All field are required', 400));
   }
-  const user = await User.findOne({ email });
+    const user = await User.findOne({ email });
   if (user) {
     return next(new ApiError('User are already exist', 404));
   }
@@ -191,7 +191,7 @@ export const forgotpassword = asynchandler(async (req, res, next) => {
   await requser.save({ validateBeforeSave: false });
 
   try {
-    const resetURL = `${process.env.FRONTEND_URL}/${resetToken}`;
+    const resetURL = `${process.env.FRONTEND_URL_RESET}/${resetToken}`;
     await new Email(requser, resetURL).sendPasswordReset();
 
     res.status(200).json({
@@ -279,7 +279,7 @@ export const updatepassword = asynchandler(async (req, res, next) => {
   requser.confirmpassword = confirmpassword;
   await requser.save();
 
-  const [acesstoken, refreshtoken] = createacessandrefreshtoken(requser._id);
+  const [acesstoken, refreshtoken] = createrefreshandacesstoken(requser._id);
 
   //check the acess and refreshtoken is generated or not
   if (!refreshtoken || !acesstoken) {
@@ -306,6 +306,7 @@ export const updatepassword = asynchandler(async (req, res, next) => {
     },
   });
 });
+
 export const logout = asynchandler(async (req, res, next) => {
   res.clearCookie('acesstoken').clearCookie('refreshtoken');
   res.status(200).json({ status: 'success' });

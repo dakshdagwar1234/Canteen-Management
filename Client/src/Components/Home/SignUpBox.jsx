@@ -75,17 +75,17 @@ export default function SignUpBox({
     }
   };
 
-  const handleGoogleSignin = () => {
-    alert('Google Sign-In clicked!');
-  };
+  // const handleGoogleSignin = () => {
+  //   alert('Google Sign-In clicked!');
+  // };
 
-  const handleFacebookSignin = () => {
-    alert('Facebook Sign-In clicked!');
-  };
+  // const handleFacebookSignin = () => {
+  //   alert('Facebook Sign-In clicked!');
+  // };
 
-  const handleLinkedinSignin = () => {
-    alert('LinkedIn Sign-In clicked!');
-  };
+  // const handleLinkedinSignin = () => {
+  //   alert('LinkedIn Sign-In clicked!');
+  // };
 
   const password = watch('password');
 
@@ -283,7 +283,7 @@ export default function SignUpBox({
           </form>
 
           {/* Social Sign-In Buttons */}
-          <div className='flex flex-col items-center justify-center mt-6 space-y-4'>
+          {/* <div className='flex flex-col items-center justify-center mt-6 space-y-4'>
             <div className='text-md text-slate-500'>Sign in with</div>
             <div className='flex space-x-4'>
               <button
@@ -305,7 +305,7 @@ export default function SignUpBox({
                 <FaLinkedin size={20} />
               </button>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

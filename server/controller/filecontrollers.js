@@ -26,7 +26,7 @@ const multerstorage = multer.diskStorage({
 
 const multerfilter = (req, file, cb) => {
   if (!file) {
-    return cb(null, true); // Allow empty file uploads (if intended)
+    return cb(null, true); 
   }
   if (file.mimetype.startsWith('image')) {
     cb(null, true); // Accept only images
@@ -38,5 +38,5 @@ const multerfilter = (req, file, cb) => {
 export const upload = multer({
   storage: multerstorage,
   fileFilter: multerfilter,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB file size limit
+  limits: { fileSize: 10 * 1024 * 1024 }, 
 });

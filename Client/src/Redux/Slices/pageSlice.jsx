@@ -39,6 +39,6 @@ const PageSlice = createSlice({
 });
 
 
-export const { setMerchantProfileOpen,setactiveMenu,setCurrentPage,setProfileOpen, setOpen,toggleOpen ,navigateTo } = PageSlice.actions;
+export const { setMerchantProfileOpen,setactiveMenu,setProfileOpen, setOpen,toggleOpen} = PageSlice.actions;
 
 export default PageSlice.reducer;

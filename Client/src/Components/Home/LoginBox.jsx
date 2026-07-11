@@ -211,7 +211,7 @@ export default function LoginBox({
           </form>
 
           {/* Social Log-In Buttons */}
-          <div className='flex flex-col items-center justify-center mt-6 space-y-4'>
+          {/* <div className='flex flex-col items-center justify-center mt-6 space-y-4'>
             <div className='text-md text-slate-500'>Log in with</div>
             <div className='flex space-x-4'>
               <button
@@ -233,7 +233,7 @@ export default function LoginBox({
                 <FaLinkedin size={20} />
               </button>
             </div>
-          </div>
+          </div> */}
           <div className='text-center text-gray-600 mt-4 flex-row flex justify-center gap-2'>
             New User?
             <button

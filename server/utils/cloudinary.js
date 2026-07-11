@@ -49,7 +49,7 @@ export const deleteOnCloudinary = async (fileUrl) => {
   try {
     if (!fileUrl) return null;
     const public_id = extractPublicId(fileUrl);
-    const deleteResult = await cloudinary.uploader.destroy(fileUrl, {
+    const deleteResult = await cloudinary.uploader.destroy(public_id, {
       resource_type: 'image',
       invalidate: true,
     });
